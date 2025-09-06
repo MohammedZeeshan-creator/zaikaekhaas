@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zaika E Khaas</title>
+<style>
+  /* Reset & base */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fff8f0;
+    color: #3a2a0a;
+    line-height: 1.6;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  img {
+    max-width: 100%;
+    display: block;
+  }
+  /* Scrollbar for WebKit */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #f97316;
+    border-radius: 4px;
+  }
+  /* Sticky Navbar */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: transparent;
+    transition: background-color 0.3s ease;
+    box-shadow: none;
+  }
+  nav.scrolled {
+    background: rgba(249, 115, 22, 0.85); /* semi-transparent orange */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .brand {
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #f97316;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.05em;
+    user-select: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .nav-links a {
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .nav-links a:hover,
+  .nav-links a:focus {
+    background-color: #fff8f0;
+    color: #f97316;
+    outline: none;
+  }
+
+  /* Hero Section */
+  header.hero {
+    position: relative;
+    height: 100vh;
+    min-height: 500px;
+    background: url('https://images.unsplash.com/photo-1604908177522-0a3a3a3a3a3a?auto=format&fit=crop&w=1470&q=80') center center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+  }
+  header.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), rgba(0,0,0,0.7));
+    z-index: 0;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 90vw;
+    padding: 0 1rem;
+  }
+  .hero-content h1 {
+    font-family: 'Georgia', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    margin: 0 0 0.25em;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.7);
+  }
+  .hero-content p {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-style: italic;
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+  }
+
+  /* Section Titles */
+  section {
+    max-width: 1200px;
+    margin: 3rem auto 4rem;
+    padding: 0 1rem;
+  }
+  h2.section-title {
+    font-family: 'Georgia', serif;
+    font-size: 2.25rem;
+    color: #f97316;
+    margin-bottom: 1.5rem;
+    border-bottom: 3px solid #f97316;
+    display: inline-block;
+    padding-bottom: 0.25rem;
+  }
+
+  /* Menu Section */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 1.75rem;
+  }
+  .food-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .food-card:hover,
+  .food-card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgb(0 0 0 / 0.15);
+  }
+  .food-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 3px solid #f97316;
+  }
+  .food-info {
+    padding: 1rem 1.25rem 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .food-name {
+    font-weight: 700;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #3a2a0a;
+  }
+  .food-price {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #f97316;
+  }
+
+  /* Customer Reviews */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 1.75rem;
+  }
+  .review-card {
+    background: #fff7f0;
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.07);
+    font-style: italic;
+    color: #5a3e1b;
+    position: relative;
+  }
+  .review-card::before {
+    content: "“";
+    font-size: 3rem;
+    position: absolute;
+    top: 0.25rem;
+    left: 1rem;
+    color: #f97316;
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .review-text {
+    margin: 0 0 1.25rem 0;
+    padding-left: 1.5rem;
+  }
+  .review-author {
+    font-weight: 700;
+    font-style: normal;
+    text-align: right;
+    color: #b85c00;
+  }
+
+  /* Contact Section */
+  .contact-info {
+    text-align: center;
+    font-size: 1.1rem;
+    color: #3a2a0a;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .contact-info p {
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .contact-info svg {
+    fill: #f97316;
+    width: 1.3em;
+    height: 1.3em;
+    flex-shrink: 0;
+  }
+
+  /* Footer */
+  footer {
+    background: #f97316;
+    color: white;
+    text-align: center;
+    padding: 1rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    user-select: none;
+  }
+  footer a {
+    color: #fff;
+    font-weight: 700;
+  }
+  footer a:hover,
+  footer a:focus {
+    text-decoration: underline;
+    outline: none;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 600px) {
+    .nav-links {
+      gap: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 2.5rem;
+    }
+    .hero-content p {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar" aria-label="Primary navigation">
+  <div class="nav-container">
+    <div class="brand" tabindex="0">Zaika E Khaas</div>
+    <div class="nav-links">
+      <a href="#menu" tabindex="0">Menu</a>
+      <a href="#reviews" tabindex="0">Reviews</a>
+      <a href="#contact" tabindex="0">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" role="banner" aria-label="Hero section with food background">
+  <div class="hero-content">
+    <h1>Zaika E Khaas</h1>
+    <p>Where Every Bite is a Celebration</p>
+  </div>
+</header>
+
+<main>
+  <section id="menu" aria-labelledby="menu-title">
+    <h2 class="section-title" id="menu-title">Our Specialties</h2>
+    <div class="menu-grid">
+      <article class="food-card" tabindex="0" aria-label="Chicken Biryani, price ₹219">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80" alt="Plate of Chicken Biryani" class="food-image" loading="lazy" />
+        <div class="food-info">
+          <h3 class="food-name">Chicken Biryani</h3>
+          <p class="food-price">₹219</p>
+        </div>
+      </article>
+      <article class="food-card" tabindex="0" aria-label="Veg Pulao, price ₹189">
+        <img src="https://images.unsplash.com/photo-1604908177522-0a3a3a3a3a3a?auto=format&fit=crop&w=600&q=80" alt="Bowl of Veg Pulao" class="food-image" loading="lazy" />
+        <div class="food-info">
+          <h3 class="food-name">Veg Pulao</h3>
+          <p class="food-price">₹189</p>
+        </div>
+      </article>
+      <article class="food-card" tabindex="0" aria-label="Mutton Biryani, price ₹349">
+        <img src="https://images.unsplash.com/photo-1617191517927-3a3a3a3a3a3a?auto=format&fit=crop&w=600&q=80" alt="Plate of Mutton Biryani" class="food-image" loading="lazy" />
+        <div class="food-info">
+          <h3 class="food-name">Mutton Biryani</h3>
+          <p class="food-price">₹349</p>
+        </div>
+      </article>
+      <article class="food-card" tabindex="0" aria-label="Butter Chicken, price ₹289">
+        <img src="https://images.unsplash.com/photo-1604908177522-0a3a3a3a3a3a?auto=format&fit=crop&w=600&q=80" alt="Bowl of Butter Chicken" class="food-image" loading="lazy" />
+        <div class="food-info">
+          <h3 class="food-name">Butter Chicken</h3>
+          <p class="food-price">₹289</p>
+        </div>
+      </article>
+      <article class="food-card" tabindex="0" aria-label="Paneer Butter Masala, price ₹249">
+        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=600&q=80" alt="Plate of Paneer Butter Masala" class="food-image" loading="lazy" />
+        <div class="food-info">
+          <h3 class="food-name">Paneer Butter Masala</h3>
+          <p class="food-price">₹249</p>
+        </div>
+      </article>
+      <article class="food-card" tabindex="0" aria-label="Dal Tadka, price ₹149">
+        <img src="https://images.unsplash.com/photo-1617191517927-3a3a3a3a3a3a?auto=format&fit=crop&w=600&q=80" alt="Bowl of Dal Tadka" class="food-image" loading="lazy" />
+        <div class="food-info">
+          <h3 class="food-name">Dal Tadka</h3>
+          <p class="food-price">₹149</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="reviews" aria-labelledby="reviews-title">
+    <h2 class="section-title" id="reviews-title">Customer Love</h2>
+    <div class="reviews-grid">
+      <blockquote class="review-card" tabindex="0">
+        <p class="review-text">Best biryani in town! Authentic taste 👌</p>
+        <footer class="review-author">– Priya S.</footer>
+      </blockquote>
+      <blockquote class="review-card" tabindex="0">
+        <p class="review-text">Love the butter chicken, reminds me of Delhi!</p>
+        <footer class="review-author">– Arjun K.</footer>
+      </blockquote>
+      <blockquote class="review-card" tabindex="0">
+        <p class="review-text">Quick delivery and delicious food. Highly recommended.</p>
+        <footer class="review-author">– Sameer R.</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 class="section-title" id="contact-title">Contact Us</h2>
+    <div class="contact-info">
+      <p><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg> Mumbai, Maharashtra</p>
+      <p><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.21.49 2.53.76 3.88.76a1 1 0 011 1v3.5a1 1 0 01-1 1C10.07 21.5 2.5 13.93 2.5 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.35.27 2.67.76 3.88a1 1 0 01-.21 1.11l-2.2 2.2z"/></svg> +91-8828865878</p>
+      <p><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 2l-8 5-8-5h16zm0 12H4V8l8 5 8-5v10z"/></svg> zaikaekhaaskitchen@gmail.com</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2025 Zaika E Khaas Kitchen<br />
+  Powered by <a href="#" tabindex="0" aria-label="Your AI Services Agency website">Your AI Services Agency</a>
+</footer>
+
+<script>
+  // Navbar background on scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 20) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+</script>
+
+</body>
+</html>
